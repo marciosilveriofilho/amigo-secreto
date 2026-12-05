@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src https://bbqeewqxfnbyfhjsgskt.supabase.co; img-src data:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="Amigo Secreto Mariana Amaral: deixe seu pedido.">
+<title>Amigo Secreto Mariana Amaral</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600&display=swap">
+<style id="css">
+/* VOICE: delicado e elegante, como a marca Mariana Amaral; festivo sem barulho.
+   IDEA: etiquetas de presente penduradas num mural; cada colaboradora deixa a sua.
+   PICTURE: o próprio formulário + o mural de etiquetas, pensado primeiro para o celular.
+   COLOUR and TYPE: azul acinzentado #e5ebf0 dominante, azul #4d6a82 de apoio, prata #9aa5ae de acento; Jost, geométrica como o logotipo.
+   LAYOUT: logo, título e formulário em uma coluna no celular; formulário ao lado do texto em telas largas; mural em grade. */
+:root{color-scheme:light dark;--bg:light-dark(#f9fafb,#11151a);--ink:light-dark(#1f2730,#e9eef3);--soft:light-dark(#5f6b76,#a9b5c0);--blush:light-dark(#e5ebf0,#1a2129);--rose:light-dark(#4d6a82,#9dbad2);--sage:light-dark(#4d6a82,#9dbad2);--gold:#9aa5ae;--card:light-dark(#ffffff,#181e25);--line:light-dark(#dde4ea,#2c3640);--field:light-dark(#fff,#11151a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Jost,system-ui,sans-serif;overflow-x:clip;padding:0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+h1,h2,h3{font-family:Jost,system-ui,sans-serif;font-weight:300;line-height:1.05;text-wrap:balance;margin:0;letter-spacing:.01em}
+button,input,textarea{font:inherit}
+.band{padding:clamp(22px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main id="static">
+<style>
+.top{background:var(--blush);position:relative;padding-top:max(36px,env(safe-area-inset-top))}
+.top::after{content:"";position:absolute;inset:auto 0 0 0;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.logo{display:block;width:min(240px,58vw);height:auto;color:var(--ink);margin:0 0 clamp(14px,2vw,20px)}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.intro h1{font-size:clamp(36px,6vw,52px)}
+.intro h1 b{font-weight:500;color:var(--rose)}
+.intro p{margin:12px 0 0;max-width:32em;color:var(--soft)}
+.stats{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:18px}
+.pill{background:var(--card);border:1px solid var(--line);padding:6px 14px;border-radius:99px;font-weight:500;font-size:15px}
+.jump{color:var(--rose);font-weight:500;font-size:15px;text-underline-offset:3px;min-height:44px;display:inline-flex;align-items:center}
+form{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:clamp(18px,3vw,28px);box-shadow:0 14px 34px rgba(40,60,80,.10);display:grid;gap:16px}
+form h2{font-size:24px;font-weight:400}
+label{display:grid;gap:6px;font-weight:500;font-size:15px}
+label small{font-weight:400;color:var(--soft)}
+input,textarea{width:100%;font-size:16px;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--field);color:var(--ink);min-height:50px;-webkit-appearance:none;appearance:none}
+textarea{min-height:96px;resize:vertical}
+input:focus,textarea:focus,button:focus-visible,a:focus-visible{outline:3px solid color-mix(in srgb,var(--rose) 55%,transparent);outline-offset:1px;border-color:var(--rose)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.btn{min-height:52px;padding:0 24px;border-radius:12px;border:0;background:var(--rose);color:light-dark(#fff,#0f1a24);font-weight:600;font-size:17px;cursor:pointer;flex:1 1 auto}
+.btn:hover{filter:brightness(1.06)}
+.btn[disabled]{opacity:.6;cursor:wait}
+.ghost{background:transparent;color:var(--soft);border:1.5px solid var(--line);flex:0 1 auto}
+.msg{font-size:15px;color:var(--soft);margin:0}
+.msg:empty{display:none}
+.msg.err{color:light-dark(#b3412f,#f0a090)}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}.intro p{font-size:16px}}
+@media(max-width:600px){.logo{margin-inline:auto}.intro{text-align:center}.intro p{margin-inline:auto}.stats{justify-content:center}form{border-radius:18px;padding:18px}}
+</style>
+<section class="top band">
+<div class="wrap">
+<div class="grid">
+<div class="intro">
+<svg class="logo" viewBox="12 606 1064 102" role="img" aria-label="Mariana Amaral"><path fill="currentColor" d="M 760.2 610.9 L 760.2 703.7 L 749.4 703.7 L 749.4 641.6 C 740.1 653.4 731.2 664.6 722.1 676.1 C 712.8 664.4 703.9 653.1 694.5 641.2 L 694.5 703.7 L 683.8 703.7 L 683.8 610.4 C 696.8 626.7 709.4 642.5 722.1 658.3 C 734.6 642.7 747.2 627.1 760.2 610.9 M 865.2 626.9 L 865.2 660.7 C 870.7 660.7 876 660.9 881.3 660.6 C 889.9 660.2 896.5 653.3 897 644.7 C 897.5 635.8 891.9 628.1 883.2 627.1 C 877.3 626.4 871.3 626.9 865.2 626.9 M 865 671.7 L 865 703.6 L 854.7 703.6 L 854.7 615.6 C 861.3 615.6 867.9 615.6 874.5 615.6 C 877.7 615.6 880.9 615.4 884 615.9 C 900.1 618.3 910.2 633.1 907.2 649.4 C 905.7 657.6 902.3 662.3 893.6 668.3 C 902.5 680 911.4 691.6 920.7 703.8 C 915.8 703.8 911.5 703.9 907.2 703.7 C 906.5 703.7 905.7 702.5 905.2 701.7 C 897.9 692.3 890.6 683 883.4 673.5 C 882.4 672.2 881.3 671.6 879.6 671.6 C 874.8 671.7 870 671.7 865 671.7 M 89.5 702.4 L 82.6 702.4 L 82.6 636.1 L 81.9 635.9 C 72.3 648.2 62.7 660.5 52.8 673.2 C 42.7 660.5 33 648 23.2 635.6 C 23 635.7 22.8 635.7 22.6 635.8 L 22.6 702.4 L 15.9 702.4 L 15.9 615.2 C 28.4 631 40.5 646.2 52.7 661.6 C 64.9 646.4 77 631.3 89.5 615.6 Z M 89.5 702.4 M 638.8 611.3 C 651.4 641.7 663.8 671.5 676.3 701.7 C 672.8 702.6 669.6 703.5 665.9 704.5 C 656.8 682.7 647.7 660.9 638.8 639.7 C 630.1 661 621.3 682.8 612.3 704.8 C 608.5 703.8 605.2 703 601.6 702.1 C 614 671.9 626.2 642 638.8 611.3 M 781.6 704.8 C 777.8 703.8 774.5 703 771 702.1 C 783.3 671.9 795.5 642 808.1 611.3 C 820.8 641.8 833.1 671.6 845.6 701.7 C 842.1 702.7 839 703.5 835.3 704.5 C 826.1 682.7 817 660.8 808.2 639.7 C 799.5 660.9 790.7 682.7 781.6 704.8 M 1002.8 701.7 C 999.2 702.7 996.1 703.5 992.4 704.5 C 983.3 682.7 974.2 660.9 965.3 639.8 C 956.6 661 947.7 682.8 938.8 704.7 C 936.6 704.2 934.9 703.8 933.3 703.4 C 931.6 703 930 702.6 928.1 702.1 C 940.4 672 952.6 642.1 964.9 612.2 C 965.1 612.2 965.3 612.1 965.6 612.1 C 977.9 641.9 990.3 671.7 1002.8 701.7 M 397.2 615.1 C 416.4 638.4 435.1 661.2 453.8 683.9 C 454 683.8 454.2 683.8 454.3 683.7 L 454.3 618 L 461.6 618 L 461.6 703.5 C 442.3 680.2 423.5 657.3 404.2 634 L 404.2 702.4 L 397.2 702.4 Z M 397.2 615.1 M 199.7 663.5 C 204.9 663.5 209.9 663.5 215 663.5 C 216.6 663.5 218.3 663.4 219.9 663.2 C 229.6 661.5 236 654.1 236 644.3 C 236.1 634.6 229.9 626.7 220.2 625.2 C 215.6 624.5 210.8 624.9 206.1 624.9 C 204 624.8 201.9 624.9 199.7 624.9 Z M 227.4 668.4 C 236.3 680 245 691.3 254.2 703.3 C 250.8 703.3 248.1 703.4 245.4 703.2 C 244.7 703.1 244 702.1 243.5 701.4 C 236.1 691.9 228.7 682.3 221.4 672.7 C 220.2 671.2 219 670.6 217.1 670.6 C 211.4 670.7 205.7 670.7 199.6 670.7 L 199.6 703.2 L 192.9 703.2 L 192.9 617.9 C 193.1 617.8 193.4 617.6 193.6 617.6 C 202 617.6 210.5 617.3 218.9 617.8 C 234.2 618.7 245.1 633 242.8 648.1 C 241.3 657.6 236.5 664.3 227.4 668.4 M 1013.6 703.7 L 1013.6 615.8 L 1024.5 615.8 L 1024.5 692.8 L 1072.2 692.8 L 1072.2 703.7 Z M 1013.6 703.7 M 520.5 616.3 C 532.1 644.5 543.8 672.6 555.6 701 C 553.3 701.6 551.4 702.2 548.8 702.9 C 539.2 679.6 529.6 656.4 519.9 633 C 515.4 644.8 511.3 656.6 506.6 668.3 C 501.9 679.8 496.8 691.2 491.7 703 C 489.5 702.5 487.4 702 485.1 701.4 C 496.7 672.9 508.3 644.6 519.8 616.4 C 520 616.4 520.2 616.4 520.5 616.3 M 137.3 617.4 C 149 645.5 160.6 673.6 172.4 702 C 170.2 702.6 168.2 703.1 165.6 703.8 C 156 680.6 146.4 657.5 136.9 634.7 C 127.7 657.5 118.3 680.8 108.9 704.1 C 106.2 703.5 104.2 703 101.8 702.4 C 113.5 673.9 125 645.7 136.6 617.5 C 136.8 617.4 137.1 617.4 137.3 617.4 M 316.1 703.2 C 313.4 702.5 311.4 702 309 701.4 C 320.6 673 332.2 644.6 344.1 615.5 C 356.1 644.4 367.7 672.6 379.5 701 C 377.3 701.6 375.4 702.2 372.8 702.9 C 363.2 679.7 353.6 656.5 344.1 633.6 C 334.9 656.5 325.6 679.7 316.1 703.2 M 286.4 703.2 L 279.4 703.2 L 279.4 617.7 L 286.4 617.7 Z M 286.4 703.2"/></svg>
+<h1>Amigo <b>Secreto</b></h1>
+<p>Deixe seu nome, o que você gostaria de ganhar e o link do produto. Assim quem tirou você acerta em cheio sem precisar perguntar.</p>
+<div class="stats"><span class="pill" id="count">Nenhuma etiqueta ainda</span><a class="jump" href="#mural">Ver mural ↓</a></div>
+</div>
+<form id="f" autocomplete="off">
+<h2 id="ftitle">Pendure sua etiqueta</h2>
+<label>Seu nome<input id="nome" maxlength="60" required placeholder="Como todo mundo te chama" autocapitalize="words" enterkeyhint="next"></label>
+<label>Sugestão de presente<textarea id="sug" maxlength="300" required placeholder="Ex.: um livro de receitas, uma garrafa térmica, um hidratante de lavanda" autocapitalize="sentences"></textarea></label>
+<label>Link do produto <small>(opcional, é só colar)</small><input id="link" type="url" inputmode="url" maxlength="500" placeholder="https://" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done"></label>
+<div class="row"><button class="btn" id="save" type="submit">Salvar etiqueta</button><button class="btn ghost" id="cancel" type="button" hidden>Cancelar</button></div>
+<p class="msg" id="msg" aria-live="polite"></p>
+</form>
+</div>
+</div>
+</section>
+
+<style>
+.mural{scroll-margin-top:0}
+.mural h2{font-size:clamp(26px,4vw,34px);font-weight:400}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:22px}
+.bar input{max-width:320px}
+.tags{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px;list-style:none;margin:0;padding:0}
+.tag{position:relative;background:var(--card);border:1px solid var(--line);border-radius:6px 18px 18px 6px;padding:20px 18px 16px 34px;box-shadow:0 6px 16px rgba(40,60,80,.06);display:flex;flex-direction:column;gap:8px}
+.tag::before{content:"";position:absolute;left:12px;top:25px;width:10px;height:10px;border-radius:50%;background:var(--bg);border:2px solid var(--gold)}
+.tag::after{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;border-radius:6px 0 0 6px;background:var(--rose);opacity:.55}
+.tag h3{font-size:22px;font-weight:400;overflow-wrap:anywhere}
+.tag p{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+.tag a.go{display:flex;align-items:center;justify-content:center;gap:6px;min-height:48px;padding:0 16px;border-radius:12px;background:var(--sage);color:light-dark(#fff,#0f1a24);font-weight:600;text-decoration:none;font-size:16px;margin-top:4px}
+.tag a.go:hover{filter:brightness(1.06)}
+.host{font-size:13px;color:var(--soft);overflow-wrap:anywhere;text-align:center}
+.acts{display:flex;gap:8px;margin-top:auto;padding-top:6px}
+.acts button{flex:1;min-height:44px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--soft);cursor:pointer;font-size:15px}
+.acts button:hover{color:var(--ink);border-color:var(--soft)}
+.acts .del{color:light-dark(#b3412f,#f0a090)}
+.empty{grid-column:1/-1;border:1.5px dashed var(--line);border-radius:18px;padding:36px 20px;text-align:center;color:var(--soft)}
+.empty strong{display:block;font-weight:400;font-size:22px;color:var(--ink);margin-bottom:4px}
+@keyframes drop{from{transform:translateY(-8px);opacity:0}to{transform:none;opacity:1}}
+.tag{animation:drop .4s ease-out both}
+@media(max-width:600px){.bar input{max-width:none;flex:1 1 100%}.tags{grid-template-columns:minmax(0,1fr);gap:14px}}
+</style>
+<section class="band mural" id="mural">
+<div class="wrap">
+<div class="bar"><h2>Mural de pedidos</h2><input id="q" type="search" placeholder="Procurar por nome" aria-label="Procurar por nome" enterkeyhint="search"></div>
+<ul class="tags" id="list"></ul>
+</div>
+</section>
+</main>
+<script>
+{
+const API = 'https://bbqeewqxfnbyfhjsgskt.supabase.co/rest/v1/rpc/';
+const KEY = 'sb_publishable_oABgYR6tOTPI1ng2iqiFUg_pfOCTxAT';
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm = s => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim();
+let entries = [], editing = null, busy = false, loaded = false;
+
+function getMine() { try { return JSON.parse(localStorage.getItem('as-mine') || '{}') || {}; } catch (e) { return {}; } }
+function setMine(m) { try { localStorage.setItem('as-mine', JSON.stringify(m)); } catch (e) {} }
+
+async function rpc(fn, body) {
+  const r = await fetch(API + fn, { method: 'POST', headers: { 'apikey': KEY, 'Content-Type': 'application/json' }, body: JSON.stringify(body || {}) });
+  const t = await r.text();
+  let j = null; try { j = t ? JSON.parse(t) : null; } catch (e) {}
+  if (!r.ok) { const err = new Error((j && j.message) || 'erro'); err.code = (j && j.message) || ''; throw err; }
+  return j;
+}
+
+function fixLink(v) {
+  v = String(v || '').trim();
+  if (!v) return '';
+  const m = v.match(/https?:\/\/\S+/i); if (m) v = m[0];
+  if (/^http:\/\//i.test(v)) v = 'https://' + v.slice(7);
+  if (!/^https:\/\//i.test(v)) v = 'https://' + v.replace(/^\/+/, '');
+  try { const u = new URL(v); return u.protocol === 'https:' && u.hostname.includes('.') && u.href.length <= 500 ? u.href : null; } catch (e) { return null; }
+}
+function host(u) { try { return new URL(u).hostname.replace(/^www\./, ''); } catch (e) { return ''; } }
+function msg(t, err) { $('msg').textContent = t || ''; $('msg').className = 'msg' + (err ? ' err' : ''); }
+
+function render() {
+  const n = entries.length, mine = getMine();
+  $('count').textContent = !loaded ? 'Carregando…' : n === 0 ? 'Nenhuma etiqueta ainda' : n === 1 ? '1 colaboradora já deixou o pedido' : n + ' colaboradoras já deixaram o pedido';
+  if (!loaded) { $('list').innerHTML = '<li class="empty"><strong>Carregando o mural…</strong></li>'; return; }
+  const q = norm($('q').value);
+  const list = entries.slice().sort((a, b) => a.nome.localeCompare(b.nome, 'pt-BR')).filter(e => !q || norm(e.nome).includes(q));
+  if (!n) { $('list').innerHTML = '<li class="empty"><strong>O mural está vazio</strong>Seja a primeira a pendurar sua etiqueta no formulário acima.</li>'; return; }
+  if (!list.length) { $('list').innerHTML = '<li class="empty"><strong>Ninguém com esse nome</strong>Confira a grafia ou limpe a busca.</li>'; return; }
+  $('list').innerHTML = list.map(e => {
+    const ok = e.link && /^https:\/\//i.test(e.link);
+    const own = !!mine[e.id];
+    return '<li class="tag" data-id="' + esc(e.id) + '"><h3>' + esc(e.nome) + '</h3><p>' + esc(e.sugestao) + '</p>' +
+      (ok ? '<a class="go" href="' + esc(e.link) + '" target="_blank" rel="noopener noreferrer">Ver produto ↗</a><span class="host">' + esc(host(e.link)) + '</span>' : '') +
+      (own ? '<div class="acts"><button type="button" data-act="edit">Editar</button><button type="button" class="del" data-act="del">Remover</button></div>' : '') + '</li>';
+  }).join('');
+}
+
+async function load(quiet) {
+  try { entries = (await rpc('listar_pedidos')) || []; loaded = true; render(); }
+  catch (e) { if (!quiet) { loaded = true; entries = []; render(); msg('Não foi possível carregar o mural. Verifique a internet e recarregue a página.', true); } }
+}
+
+function resetForm() {
+  editing = null; $('f').reset(); $('ftitle').textContent = 'Pendure sua etiqueta';
+  $('save').textContent = 'Salvar etiqueta'; $('cancel').hidden = true;
+  try { localStorage.removeItem('as-draft'); } catch (e) {}
+}
+
+function errText(e) {
+  const c = String(e && e.code || '');
+  if (c.includes('nome_duplicado')) return 'Já existe uma etiqueta com esse nome. Se for sua e você não consegue editar daqui, fale com a organizadora.';
+  if (c.includes('limite_atingido')) return 'O mural atingiu o limite de pedidos. Fale com a organizadora.';
+  if (c.includes('check')) return 'Confira os campos: nome até 60 letras, sugestão até 300 e link começando com https://.';
+  return 'Não deu para salvar agora. Verifique a internet e tente de novo.';
+}
+
+$('f').addEventListener('submit', async ev => {
+  ev.preventDefault();
+  if (busy) return;
+  const nome = $('nome').value.trim().replace(/\s+/g, ' ');
+  const sug = $('sug').value.trim();
+  const link = fixLink($('link').value);
+  if (!nome || !sug) { msg('Preencha seu nome e a sugestão de presente.', true); return; }
+  if (link === null) { msg('Esse link não parece válido. Cole o endereço completo do produto.', true); $('link').focus(); return; }
+  busy = true; $('save').disabled = true; msg('Salvando…');
+  try {
+    if (editing) {
+      const mine = getMine();
+      const ok = await rpc('editar_pedido', { p_id: editing, p_token: mine[editing] || '', p_nome: nome, p_sugestao: sug, p_link: link || null });
+      if (!ok) throw Object.assign(new Error('x'), { code: 'sem_permissao' });
+      msg('Etiqueta atualizada.');
+    } else {
+      const r = await rpc('criar_pedido', { p_nome: nome, p_sugestao: sug, p_link: link || null });
+      const mine = getMine(); mine[r.id] = r.token; setMine(mine);
+      msg('Etiqueta salva. Obrigada!');
+    }
+    resetForm(); await load();
+    $('mural').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  } catch (e) {
+    msg(e.code === 'sem_permissao' ? 'Só dá para editar pelo mesmo celular onde a etiqueta foi criada.' : errText(e), true);
+  } finally { busy = false; $('save').disabled = false; }
+});
+
+$('cancel').addEventListener('click', () => { resetForm(); msg(''); });
+
+$('list').addEventListener('click', async ev => {
+  const b = ev.target.closest('button[data-act]'); if (!b) return;
+  const id = b.closest('.tag').dataset.id; const e = entries.find(x => x.id === id); if (!e) return;
+  if (b.dataset.act === 'edit') {
+    editing = id; $('nome').value = e.nome; $('sug').value = e.sugestao; $('link').value = e.link || '';
+    $('ftitle').textContent = 'Editando sua etiqueta'; $('save').textContent = 'Salvar alterações'; $('cancel').hidden = false;
+    msg(''); $('f').scrollIntoView({ behavior: 'smooth', block: 'center' }); $('sug').focus();
+  } else if (b.dataset.act === 'del') {
+    if (b.dataset.sure !== '1') { b.dataset.sure = '1'; b.textContent = 'Confirmar remoção'; setTimeout(() => { if (b.isConnected) { b.dataset.sure = ''; b.textContent = 'Remover'; } }, 4000); return; }
+    b.disabled = true;
+    try {
+      const mine = getMine();
+      const ok = await rpc('remover_pedido', { p_id: id, p_token: mine[id] || '' });
+      if (ok) { delete mine[id]; setMine(mine); if (editing === id) resetForm(); }
+      await load();
+    } catch (err) { msg('Não deu para remover agora. Tente de novo.', true); b.disabled = false; }
+  }
+});
+
+$('q').addEventListener('input', render);
+['nome', 'sug', 'link'].forEach(k => $(k).addEventListener('input', () => {
+  if (editing) return;
+  try { localStorage.setItem('as-draft', JSON.stringify({ nome: $('nome').value, sug: $('sug').value, link: $('link').value })); } catch (e) {}
+}));
+try { const d = JSON.parse(localStorage.getItem('as-draft') || 'null'); if (d) { $('nome').value = d.nome || ''; $('sug').value = d.sug || ''; $('link').value = d.link || ''; } } catch (e) {}
+
+render(); load();
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') load(true); });
+}
+</script>
+</body>
+</html>
