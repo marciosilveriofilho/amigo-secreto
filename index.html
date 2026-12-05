@@ -55,6 +55,17 @@ input:focus,textarea:focus,button:focus-visible,a:focus-visible{outline:3px soli
 .msg{font-size:15px;color:var(--soft);margin:0}
 .msg:empty{display:none}
 .msg.err{color:light-dark(#b3412f,#f0a090)}
+.done{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:clamp(20px,3vw,28px);box-shadow:0 14px 34px rgba(40,60,80,.10);display:grid;gap:12px;justify-items:start}
+.done .ok{display:inline-flex;align-items:center;gap:8px;font-weight:500;color:var(--sage);font-size:15px}
+.done .ok::before{content:"";width:18px;height:18px;border-radius:50%;background:var(--sage) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.5l2.5 2.5L12 5.5' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/14px no-repeat}
+.done h2{font-size:24px;font-weight:400;overflow-wrap:anywhere}
+.done p{margin:0;font-size:19px;font-weight:500;white-space:pre-wrap;overflow-wrap:anywhere}
+.done .row{width:100%}
+.done .btn{flex:1 1 auto}
+.done .ghost{flex:1 1 auto}
+.tag.mine{border-color:var(--rose);box-shadow:0 0 0 2px color-mix(in srgb,var(--rose) 25%,transparent),0 6px 16px rgba(40,60,80,.06)}
+.tag .you{font-size:13px;font-weight:500;color:var(--rose)}
+[hidden]{display:none!important}
 @media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}.intro p{font-size:16px}}
 @media(max-width:600px){.logo{margin-inline:auto}.intro{text-align:center}.intro p{margin-inline:auto}.stats{justify-content:center}form{border-radius:18px;padding:18px}}
 </style>
@@ -75,6 +86,13 @@ input:focus,textarea:focus,button:focus-visible,a:focus-visible{outline:3px soli
 <div class="row"><button class="btn" id="save" type="submit">Salvar etiqueta</button><button class="btn ghost" id="cancel" type="button" hidden>Cancelar</button></div>
 <p class="msg" id="msg" aria-live="polite"></p>
 </form>
+<div class="done" id="done" hidden>
+<span class="ok">Seu pedido já está no mural</span>
+<h2 id="dnome"></h2>
+<p id="dsug"></p>
+<div class="row"><button class="btn" id="dedit" type="button">Editar meu pedido</button></div>
+<p class="msg" id="dmsg" aria-live="polite"></p>
+</div>
 </div>
 </div>
 </section>
@@ -152,14 +170,27 @@ function render() {
   $('list').innerHTML = list.map(e => {
     const ok = e.link && /^https:\/\//i.test(e.link);
     const own = !!mine[e.id];
-    return '<li class="tag" data-id="' + esc(e.id) + '"><h3>' + esc(e.nome) + '</h3><p>' + esc(e.sugestao) + '</p>' +
+    return '<li class="tag' + (own ? ' mine' : '') + '" data-id="' + esc(e.id) + '">' + (own ? '<span class="you">Seu pedido</span>' : '') + '<h3>' + esc(e.nome) + '</h3><p>' + esc(e.sugestao) + '</p>' +
       (ok ? '<a class="go" href="' + esc(e.link) + '" target="_blank" rel="noopener noreferrer">Ver produto ↗</a><span class="host">' + esc(host(e.link)) + '</span>' : '') +
       (own ? '<div class="acts"><button type="button" data-act="edit">Editar</button><button type="button" class="del" data-act="del">Remover</button></div>' : '') + '</li>';
   }).join('');
 }
 
+function myEntry() { const mine = getMine(); return entries.find(e => mine[e.id]); }
+function mode() {
+  if (!loaded && !editing && Object.keys(getMine()).length) { $('f').hidden = true; $('done').hidden = true; return; }
+  const me = loaded && !editing ? myEntry() : null;
+  $('f').hidden = !!me; $('done').hidden = !me;
+  if (me) { $('dnome').textContent = me.nome; $('dsug').textContent = me.sugestao; }
+}
+function startEdit(e) {
+  editing = e.id; $('nome').value = e.nome; $('sug').value = e.sugestao; $('link').value = e.link || '';
+  $('ftitle').textContent = 'Editando seu pedido'; $('save').textContent = 'Salvar alterações'; $('cancel').hidden = false;
+  msg(''); mode(); $('f').scrollIntoView({ behavior: 'smooth', block: 'center' }); $('sug').focus();
+}
+
 async function load(quiet) {
-  try { entries = (await rpc('listar_pedidos')) || []; loaded = true; render(); }
+  try { entries = (await rpc('listar_pedidos')) || []; loaded = true; render(); mode(); }
   catch (e) { if (!quiet) { loaded = true; entries = []; render(); msg('Não foi possível carregar o mural. Verifique a internet e recarregue a página.', true); } }
 }
 
@@ -167,6 +198,7 @@ function resetForm() {
   editing = null; $('f').reset(); $('ftitle').textContent = 'Pendure sua etiqueta';
   $('save').textContent = 'Salvar etiqueta'; $('cancel').hidden = true;
   try { localStorage.removeItem('as-draft'); } catch (e) {}
+  mode();
 }
 
 function errText(e) {
@@ -191,11 +223,11 @@ $('f').addEventListener('submit', async ev => {
       const mine = getMine();
       const ok = await rpc('editar_pedido', { p_id: editing, p_token: mine[editing] || '', p_nome: nome, p_sugestao: sug, p_link: link || null });
       if (!ok) throw Object.assign(new Error('x'), { code: 'sem_permissao' });
-      msg('Etiqueta atualizada.');
+      msg('Etiqueta atualizada.'); $('dmsg').textContent = 'Etiqueta atualizada.';
     } else {
       const r = await rpc('criar_pedido', { p_nome: nome, p_sugestao: sug, p_link: link || null });
       const mine = getMine(); mine[r.id] = r.token; setMine(mine);
-      msg('Etiqueta salva. Obrigada!');
+      msg('Etiqueta salva. Obrigada!'); $('dmsg').textContent = 'Etiqueta salva. Obrigada!';
     }
     resetForm(); await load();
     $('mural').scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -205,14 +237,13 @@ $('f').addEventListener('submit', async ev => {
 });
 
 $('cancel').addEventListener('click', () => { resetForm(); msg(''); });
+$('dedit').addEventListener('click', () => { const me = myEntry(); if (me) startEdit(me); });
 
 $('list').addEventListener('click', async ev => {
   const b = ev.target.closest('button[data-act]'); if (!b) return;
   const id = b.closest('.tag').dataset.id; const e = entries.find(x => x.id === id); if (!e) return;
   if (b.dataset.act === 'edit') {
-    editing = id; $('nome').value = e.nome; $('sug').value = e.sugestao; $('link').value = e.link || '';
-    $('ftitle').textContent = 'Editando sua etiqueta'; $('save').textContent = 'Salvar alterações'; $('cancel').hidden = false;
-    msg(''); $('f').scrollIntoView({ behavior: 'smooth', block: 'center' }); $('sug').focus();
+    startEdit(e);
   } else if (b.dataset.act === 'del') {
     if (b.dataset.sure !== '1') { b.dataset.sure = '1'; b.textContent = 'Confirmar remoção'; setTimeout(() => { if (b.isConnected) { b.dataset.sure = ''; b.textContent = 'Remover'; } }, 4000); return; }
     b.disabled = true;
@@ -232,7 +263,7 @@ $('q').addEventListener('input', render);
 }));
 try { const d = JSON.parse(localStorage.getItem('as-draft') || 'null'); if (d) { $('nome').value = d.nome || ''; $('sug').value = d.sug || ''; $('link').value = d.link || ''; } } catch (e) {}
 
-render(); load();
+render(); mode(); load();
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') load(true); });
 }
 </script>
